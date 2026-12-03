@@ -1,0 +1,9 @@
+kokoro-onnx==0.6.*
+soundfile
+numpy
+scipy
+pillow
+pyspellchecker
+openpyxl
+boto3
+httpx

@@ -1,0 +1,20 @@
+{
+  "BC-001": {
+    "status": "COMPLETED",
+    "duration": 37.97,
+    "stage": "SpeedStage",
+    "finished": "2026-12-02T18:47:11+00:00"
+  },
+  "BC-002": {
+    "status": "COMPLETED",
+    "duration": 33.17,
+    "stage": "SequenceStage",
+    "finished": "2026-12-02T18:47:51+00:00"
+  },
+  "BC-003": {
+    "status": "COMPLETED",
+    "duration": 39.73,
+    "stage": "PotatoStage",
+    "finished": "2026-12-02T18:47:09+00:00"
+  }
+}

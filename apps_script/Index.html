@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root{--bg:#111215;--card:#1c1e24;--line:#2c2f37;--iv:#f6f1e6;--mut:#9a9cab;--or:#ff7026;--cb:#5480ff;--ye:#ffcc40;--ok:#4fd18b;--bad:#ff5a4f}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--iv);font:15px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 16px 8px;border-bottom:1px solid var(--line)}
+  .brand{font-weight:900;letter-spacing:2px;font-size:15px}.brand span{color:var(--or)}
+  nav{display:flex;gap:8px;margin-top:10px}
+  nav button{flex:1;padding:9px 0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-weight:700;font-size:14px}
+  nav button.on{background:var(--iv);color:#111;border-color:var(--iv)}
+  main{padding:14px 16px 90px;max-width:720px;margin:0 auto}
+  .daybar{display:flex;align-items:center;justify-content:space-between;margin:4px 0 12px}
+  .daybar b{font-size:18px}.daybar button{width:44px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--iv);font-size:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
+  .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .slot{background:var(--or);color:#111;font-weight:900;border-radius:10px;padding:3px 9px;font-size:13px}
+  .id{color:var(--mut);font-size:13px;font-weight:700}
+  .pill{margin-left:auto;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800;background:#2a2c33;color:var(--mut)}
+  .READY{background:rgba(79,209,139,.15);color:var(--ok)}.UPLOADED{background:rgba(84,128,255,.18);color:var(--cb)}
+  .FAILED,.BLOCKED{background:rgba(255,90,79,.15);color:var(--bad)}.RETRY,.QUEUED{background:rgba(255,204,64,.15);color:var(--ye)}
+  .btn.gen{background:var(--ye);border-color:var(--ye);color:#111}
+  .topline{display:flex;align-items:center;justify-content:space-between}.ref{background:none;border:1px solid var(--line);color:var(--iv);border-radius:10px;padding:5px 10px;font-weight:700}
+  .title{font-weight:800;font-size:17px;margin:10px 0 4px}
+  .hook{color:var(--mut);font-size:14px}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .btn{display:block;text-align:center;padding:11px 8px;border-radius:12px;border:1px solid var(--line);background:#24262e;color:var(--iv);font-weight:700;font-size:14px;text-decoration:none}
+  .btn.main{background:var(--or);border-color:var(--or);color:#111}
+  .btn.blue{background:var(--cb);border-color:var(--cb);color:#fff}
+  .btn:disabled,.btn.off{opacity:.35;pointer-events:none}
+  .full{grid-column:1/-1}
+  .meta{margin-top:10px;font-size:13px;color:var(--mut)}
+  .check{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700}
+  .check input{width:22px;height:22px;accent-color:var(--ok)}
+  .err{color:var(--bad);font-size:13px;margin-top:8px;word-break:break-word}
+  .list .item{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .list .item div{flex:1;min-width:0}.list .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+  .dhead{margin:18px 0 4px;color:var(--ye);font-weight:800;font-size:14px}
+  label{display:block;font-size:12px;color:var(--mut);margin:12px 0 4px;font-weight:700;letter-spacing:.5px}
+  textarea,input[type=text],input[type=password]{width:100%;background:#16171b;color:var(--iv);border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit}
+  textarea{min-height:90px}
+  .ro{background:#16171b;border-radius:12px;padding:10px;white-space:pre-wrap;font-size:14px}
+  .ans{color:var(--ok);font-weight:800}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--iv);color:#111;padding:10px 18px;border-radius:99px;font-weight:800;opacity:0;transition:.2s;z-index:20}
+  #toast.show{opacity:1}
+  #login{max-width:360px;margin:18vh auto;padding:0 20px;text-align:center}
+  #login h1{font-weight:900;letter-spacing:2px}#login h1 span{color:var(--or)}
+  .sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10;display:none}
+  .sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:16px 16px 40px;z-index:11;display:none}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.stat b{display:block;font-size:22px}
+  .empty{color:var(--mut);text-align:center;padding:30px 0}
+</style>
+</head>
+<body>
+<div id="login">
+  <h1>BRAIN <span>CHALLENGE</span></h1>
+  <p style="color:var(--mut)">Enter your app PIN</p>
+  <input id="pin" type="password" inputmode="numeric" placeholder="PIN" style="text-align:center;font-size:22px;letter-spacing:6px">
+  <button class="btn main" style="width:100%;margin-top:12px" onclick="login()">Open</button>
+  <div id="lerr" class="err"></div>
+</div>
+
+<div id="app" style="display:none">
+  <header>
+    <div class="topline"><div class="brand">BRAIN <span>CHALLENGE</span></div><button class="ref" onclick="load().then(function(){toast('Updated')})">↻ Refresh</button></div>
+    <nav><button id="t-today" class="on" onclick="tab('today')">Today</button><button id="t-cal" onclick="tab('cal')">Calendar</button><button id="t-issues" onclick="tab('issues')">Issues</button></nav>
+  </header>
+  <main id="main"></main>
+</div>
+<div class="sheetbg" id="sbg" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet"></div>
+<div id="toast"></div>
+
+<script>
+var PIN = '', DATA = null, VIEW = 'today', DAY = null;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(m){var t=$('toast');t.textContent=m;t.className='show';setTimeout(function(){t.className=''},1600)}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function call(fn){var a=[].slice.call(arguments,1);return new Promise(function(res,rej){google.script.run.withSuccessHandler(res).withFailureHandler(function(e){rej(e&&e.message||String(e))})[fn].apply(null,a)})}
+
+function login(){var p=$('pin').value.trim();if(!p)return;call('uiLogin',p).then(function(){PIN=p;store('bc_pin',p);start()}).catch(function(e){$('lerr').textContent=e})}
+function start(){$('login').style.display='none';$('app').style.display='block';load()}
+function load(){return call('uiData',PIN).then(function(d){DATA=d;if(!DAY)DAY=d.today;render()}).catch(function(e){if(/PIN/i.test(e)){store('bc_pin','');location.reload()}else $('main').innerHTML='<div class=err>'+esc(e)+'</div>'})}
+function tab(v){VIEW=v;['today','cal','issues'].forEach(function(x){$('t-'+x).className=x===v?'on':''});render();window.scrollTo(0,0)}
+function byDate(d){return DATA.rows.filter(function(r){return r.Date===d}).sort(function(a,b){return a.Slot<b.Slot?-1:1})}
+function dates(){var s={};DATA.rows.forEach(function(r){s[r.Date]=1});return Object.keys(s).sort()}
+function shiftDay(n){var ds=dates(),i=ds.indexOf(DAY);if(i<0){DAY=ds[0]}else{i=Math.max(0,Math.min(ds.length-1,i+n));DAY=ds[i]}render()}
+function nice(d){try{var x=new Date(d+'T00:00:00');return x.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}catch(e){return d}}
+function find(id){return DATA.rows.filter(function(r){return r.ID===id})[0]}
+function dl(r){return r['Video File ID']?'https://drive.google.com/uc?export=download&id='+r['Video File ID']:''}
+function pv(r){return r['Video File ID']?'https://drive.google.com/file/d/'+r['Video File ID']+'/view':''}
+
+function render(){
+  var m=$('main');
+  if(VIEW==='today'){
+    var rows=byDate(DAY);
+    var h='<div class="daybar"><button onclick="shiftDay(-1)">‹</button><div style="text-align:center"><b>'+esc(nice(DAY))+'</b>'+(DAY===DATA.today?'<div class=hook>Today</div>':'')+'</div><button onclick="shiftDay(1)">›</button></div>';
+    if(!rows.length)h+='<div class=empty>Nothing scheduled for this day.</div>';
+    else h+='<button class="btn gen" style="width:100%;margin-bottom:14px" onclick="genDay()">⚡ Generate this day\'s videos now</button>';
+    rows.forEach(function(r){h+=card(r)});
+    m.innerHTML=h;
+  } else if(VIEW==='cal'){
+    var h='<div class=stats>'+stat('Ready','READY')+stat('Uploaded','UPLOADED')+stat('Pending','PENDING')+'</div><div class=list>';
+    dates().forEach(function(d){h+='<div class=dhead>'+esc(nice(d))+(d===DATA.today?' · Today':'')+'</div>';byDate(d).forEach(function(r){h+='<div class=item onclick="openItem(\''+r.ID+'\')"><span class=slot>'+esc(r.Slot)+'</span><div><div class=t>'+esc(r['YT Title'])+'</div><div class=id>'+r.ID+' · '+esc(r.Category)+'</div></div><span class="pill '+esc(r.Status)+'">'+esc(r.Status)+'</span></div>'})});
+    m.innerHTML=h+'</div>';
+  } else {
+    var bad=DATA.rows.filter(function(r){return /FAILED|BLOCKED|RETRY/.test(r.Status)||/ERROR/.test(r['YouTube Status'])});
+    var h='<div class=dhead style="margin-top:4px">Needs attention ('+bad.length+')</div>';
+    if(!bad.length)h+='<div class=empty>All good. Nothing failed.</div>';
+    bad.forEach(function(r){h+=card(r)});
+    h+='<div class=dhead>Recent activity</div><div class=list>';
+    (DATA.log||[]).forEach(function(l){h+='<div class=item><div><div class=t>'+esc(l.event)+' '+esc(l.id)+'</div><div class=id>'+esc(l.time)+' · '+esc(String(l.detail).slice(0,120))+'</div></div></div>'});
+    m.innerHTML=h+'</div>';
+  }
+}
+function stat(label,st){var n=DATA.rows.filter(function(r){return r.Status===st}).length;return '<div class=stat><b>'+n+'</b>'+label+'</div>'}
+function card(r){
+  var ready=!!r['Video File ID'];
+  var yt=r['YouTube ID']?'<a class="btn" target="_blank" href="https://youtu.be/'+esc(r['YouTube ID'])+'">YouTube: '+esc(r['YouTube Status'])+'</a>':'<button class="btn '+(ready?'':'off')+'" onclick="yt(\''+r.ID+'\')">Upload to YouTube</button>';
+  return '<div class=card><div class=row><span class=slot>'+esc(r.Slot)+'</span><span class=id>'+r.ID+' · '+esc(r.Category)+'</span><span class="pill '+esc(r.Status)+'">'+esc(r.Status)+'</span></div>'+
+    '<div class=title>'+esc(r['YT Title'])+'</div><div class=hook>'+esc(r.Hook)+'</div>'+
+    (ready?'':'<div class=meta style="color:var(--ye)">Video not made yet. Tap ⚡ Generate now below, or it will be made automatically at 02:00 on its date.</div>')+
+    '<div class=btns>'+
+      '<a class="btn main '+(ready?'':'off')+'" target="_blank" href="'+dl(r)+'">⬇ Download video</a>'+
+      '<a class="btn '+(ready?'':'off')+'" target="_blank" href="'+pv(r)+'">▶ Preview</a>'+
+      '<button class=btn onclick="cp(\''+r.ID+'\',\'ig\')">Copy IG caption</button>'+
+      '<button class=btn onclick="cp(\''+r.ID+'\',\'title\')">Copy YT title</button>'+
+      '<button class=btn onclick="cp(\''+r.ID+'\',\'desc\')">Copy YT description</button>'+
+      '<button class=btn onclick="cp(\''+r.ID+'\',\'tags\')">Copy YT tags</button>'+
+      yt+'<button class="btn" onclick="openItem(\''+r.ID+'\')">Details / edit</button>'+
+      '<button class="btn gen full" onclick="gen(\''+r.ID+'\')">⚡ '+(ready?'Re-generate now':'Generate now')+'</button>'+
+    '</div>'+
+    '<label class=check><input type=checkbox '+(String(r['IG Posted']).toUpperCase()==='TRUE'?'checked':'')+' onchange="igPosted(\''+r.ID+'\',this.checked)"> Posted on Instagram</label>'+
+    (r['Last Error']?'<div class=err>'+esc(r['Last Error'])+'</div>':'')+'</div>';
+}
+function copyText(t){
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){toast('Copied')},function(){fallback(t)})}else fallback(t);
+  function fallback(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.focus();a.select();try{document.execCommand('copy');toast('Copied')}catch(e){toast('Copy failed')}document.body.removeChild(a)}
+}
+function cp(id,what){var r=find(id);var t={title:r['YT Title'],desc:r['YT Description'],tags:r['YT Tags'],ig:r['IG Caption']}[what];copyText(String(t||''))}
+function save(id,fields,msg){return call('uiSave',PIN,id,fields).then(function(){var r=find(id);Object.keys(fields).forEach(function(k){r[k]=fields[k]});toast(msg||'Saved');render()}).catch(function(e){toast(e)})}
+function igPosted(id,v){var f={'IG Posted':v};if(v)f.Status='UPLOADED';save(id,f,v?'Marked as posted':'Unmarked')}
+function setStatus(id,s){save(id,{Status:s},s==='RETRY'?'Will re-render on the next run':'Saved')}
+function yt(id){if(!confirm('Upload this video to YouTube now?'))return;toast('Uploading…');call('uiYoutube',PIN,id).then(function(res){if(res.ok){toast(res.skipped?res.skipped:'Uploaded: '+res.status);load()}else toast('YouTube error: '+res.error)}).catch(function(e){toast(e)})}
+function gen(id){var r=find(id);if(r['Video File ID']&&!confirm('This video is already made. Make it again?'))return;
+  toast('Starting…');call('uiGenerate',PIN,id).then(function(){r.Status='QUEUED';render();toast('Started. Ready in about 5–10 min, then tap Refresh')}).catch(function(e){toast(e)})}
+function genDay(){if(!confirm('Generate all videos for '+nice(DAY)+' now?'))return;toast('Starting…');
+  call('uiGenerateDay',PIN,DAY).then(function(res){if(res.skipped){toast(res.skipped);return}byDate(DAY).forEach(function(r){if(!/READY|UPLOADED/.test(r.Status))r.Status='QUEUED'});render();toast('Started '+res.count+' video(s). Ready in about 5–15 min')}).catch(function(e){toast(e)})}
+function openItem(id){
+  var r=find(id),o=['A','B','C','D'].map(function(k){return (k===r.Answer?'✓ ':'   ')+k+') '+r['Option '+k]}).join('\n');
+  var ed=function(k,big){return '<label>'+k.toUpperCase()+'</label>'+(big?'<textarea data-k="'+k+'">'+esc(r[k])+'</textarea>':'<input type=text data-k="'+k+'" value="'+esc(r[k])+'">')};
+  $('sheet').innerHTML='<div class=row><span class=slot>'+esc(r.Slot)+'</span><span class=id>'+r.ID+' · '+esc(nice(r.Date))+'</span><span class="pill '+esc(r.Status)+'">'+esc(r.Status)+'</span></div>'+
+    '<label>QUESTION</label><div class=ro>'+esc(r.Question)+'</div><label>OPTIONS</label><div class=ro>'+esc(o)+'</div>'+
+    '<label>ANSWER</label><div class="ro ans">'+esc(r.Answer+' · '+r['Answer Text'])+'</div><label>EXPLANATION</label><div class=ro>'+esc(r.Explanation)+'</div>'+
+    '<div class=btns><div><label>DATE (YYYY-MM-DD)</label><input type=text data-k="Date" value="'+esc(r.Date)+'"></div><div><label>TIME (HH:MM, IST)</label><input type=text data-k="Slot" value="'+esc(r.Slot)+'"></div></div>'+
+    ed('YT Title')+ed('YT Description',1)+ed('YT Tags',1)+ed('YT Hashtags')+ed('IG Caption',1)+ed('IG Hashtags')+ed('Thumbnail Text')+ed('Cover Text')+ed('Notes',1)+
+    '<div class=btns><button class="btn main" onclick="saveSheet(\''+id+'\')">Save changes</button><button class=btn onclick="closeSheet()">Close</button>'+
+    '<button class="btn blue full" onclick="setStatus(\''+id+'\',\'RETRY\');closeSheet()">↻ Re-render this video</button></div>'+
+    '<p class=meta>Question, options and answer are locked here because every answer is verified before production. Ask Claude to change them.</p>';
+  $('sheet').style.display='block';$('sbg').style.display='block';
+}
+function saveSheet(id){var f={};[].forEach.call(document.querySelectorAll('#sheet [data-k]'),function(el){f[el.getAttribute('data-k')]=el.value});save(id,f).then(closeSheet)}
+function closeSheet(){$('sheet').style.display='none';$('sbg').style.display='none'}
+
+(function(){var p=store('bc_pin');if(p){PIN=p;call('uiLogin',p).then(start).catch(function(){store('bc_pin','')})}})();
+</script>
+</body>
+</html>

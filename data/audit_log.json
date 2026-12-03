@@ -1,0 +1,579 @@
+{
+  "meta": {
+    "generated_at": "2026-12-03T04:00:27+00:00",
+    "timezone": "Asia/Kolkata",
+    "start_date": "2026-12-03",
+    "days": 20,
+    "slots": [
+      {
+        "code": "S1",
+        "time": "08:30",
+        "theme": "Quick Curiosity"
+      },
+      {
+        "code": "S2",
+        "time": "13:30",
+        "theme": "Analytical Challenge"
+      },
+      {
+        "code": "S3",
+        "time": "18:30",
+        "theme": "Prime-Time Brain Test"
+      }
+    ],
+    "counts": {
+      "total": 60,
+      "kept": 22,
+      "replaced": 38,
+      "test_videos": 1
+    },
+    "answer_position_balance": {
+      "D": 15,
+      "B": 14,
+      "C": 18,
+      "A": 14
+    }
+  },
+  "entries": [
+    {
+      "original_id": "Q001",
+      "verdict": "REPLACE",
+      "issue": "Incorrect explanation + overused",
+      "reason": "The answer 042 checks out, but the explanation contradicts it (it puts the 2 in position 1, while 042 has it in position 3). The puzzle is also a widely shared viral image. Replaced with an original lock puzzle, built by computer search so it has exactly one solution and every clue is needed.",
+      "now_id": "BC-058",
+      "now_slot": "2026-12-22 08:30",
+      "now_question": "Crack the 3-digit code (all digits different): 703 — two correct, both wrong place 769 — one correct, wrong place 562 — nothing correct 718 "
+    },
+    {
+      "original_id": "Q002",
+      "verdict": "KEEP",
+      "issue": "Wording tightened",
+      "reason": "Correct (1/7). Reworded to 'the only thing you're told' so it can't be read the other way, as can happen with 'at least one' puzzles.",
+      "now_id": "BC-020",
+      "now_slot": "2026-12-09 13:30",
+      "now_question": "A fair coin is tossed 3 times. The only thing you're told: at least one toss was Heads. What is the probability all 3 were Heads?"
+    },
+    {
+      "original_id": "Q003",
+      "verdict": "KEEP",
+      "issue": "Re-graded Hard→Analytical",
+      "reason": "Correct (92). A good non-obvious rule, but it's medium difficulty, not prime-time.",
+      "now_id": "BC-002",
+      "now_slot": "2026-12-03 13:30",
+      "now_question": "What comes next? 1, 2, 6, 15, 31, 56, ?"
+    },
+    {
+      "original_id": "Q004",
+      "verdict": "REPLACE",
+      "issue": "Logically broken",
+      "reason": "A woman can't be 'my father's son', and she says she has no brothers. So 'my father's son' points to no one, and the stated answer 'her son' doesn't follow. The classic version only works with a male speaker.",
+      "now_id": "BC-028",
+      "now_slot": "2026-12-12 08:30",
+      "now_question": "Three switches downstairs; one controls a bulb upstairs you can't see. Flip switches as you like, but you may go upstairs only once. Can you"
+    },
+    {
+      "original_id": "Q005",
+      "verdict": "KEEP",
+      "issue": "Reworded",
+      "reason": "Correct, and solid deduction for the Quick slot. Wording made clear that you draw blind.",
+      "now_id": "BC-025",
+      "now_slot": "2026-12-11 08:30",
+      "now_question": "Three boxes are labelled APPLES, ORANGES and MIXED. Every label is wrong. You may take one fruit from one box without looking inside. Which "
+    },
+    {
+      "original_id": "Q006",
+      "verdict": "KEEP",
+      "issue": "Moved Hard→Quick",
+      "reason": "Correct (2), but easy for prime-time. Moved to Quick Curiosity. Kept instead of the duplicate Q045.",
+      "now_id": "BC-040",
+      "now_slot": "2026-12-16 08:30",
+      "now_question": "You have 9 identical-looking coins. One is slightly heavier. Using a balance scale, what is the fewest weighings that always finds it?"
+    },
+    {
+      "original_id": "Q007",
+      "verdict": "KEEP",
+      "issue": "Reworded",
+      "reason": "Correct (B). Short three-person deduction, good for the Quick slot.",
+      "now_id": "BC-022",
+      "now_slot": "2026-12-10 08:30",
+      "now_question": "A says: \"B is lying.\" B says: \"C is lying.\" C says: \"A and B are both lying.\" Exactly one of them tells the truth. Who?"
+    },
+    {
+      "original_id": "Q008",
+      "verdict": "REPLACE",
+      "issue": "Overused trick (Cognitive Reflection Test)",
+      "reason": "Well-known 'widgets' trap from the Cognitive Reflection Test. One step, and many viewers know it already.",
+      "now_id": "BC-004",
+      "now_slot": "2026-12-04 08:30",
+      "now_question": "What is the angle between the hour hand and the minute hand at exactly 3:15?"
+    },
+    {
+      "original_id": "Q009",
+      "verdict": "REPLACE",
+      "issue": "Too easy + duplicate concept",
+      "reason": "The painted cube is a textbook exercise labelled Hard. Q027 uses the same idea.",
+      "now_id": "BC-050",
+      "now_slot": "2026-12-19 13:30",
+      "now_question": "An ant sits at one corner of a cube with 1 m edges. Crawling only on the surface, what is the shortest path to the opposite corner?"
+    },
+    {
+      "original_id": "Q010",
+      "verdict": "REPLACE",
+      "issue": "Ambiguous + duplicate",
+      "reason": "The 'two children, at least one boy' answer depends on how you learned the fact (1/3 vs 1/2) and causes endless arguments in comments. Same idea as Q002 and Q042.",
+      "now_id": "BC-023",
+      "now_slot": "2026-12-10 13:30",
+      "now_question": "Three cards: one red on both sides, one white on both sides, one red on one side and white on the other. You draw one at random and see a re"
+    },
+    {
+      "original_id": "Q011",
+      "verdict": "REPLACE",
+      "issue": "Trivial + duplicate rule",
+      "reason": "'×2 − 1' is guessable in seconds. The same rule appears in Q016, Q037 and Q054.",
+      "now_id": "BC-010",
+      "now_slot": "2026-12-06 08:30",
+      "now_question": "What comes next? 31, 28, 31, 30, 31, ?"
+    },
+    {
+      "original_id": "Q012",
+      "verdict": "KEEP",
+      "issue": "Category fixed",
+      "reason": "Correct (17, checked by exhaustive search). It's an optimisation puzzle, not deduction. Kept as prime-time.",
+      "now_id": "BC-012",
+      "now_slot": "2026-12-06 18:30",
+      "now_question": "Four people cross a bridge at night with one torch. They take 1, 2, 7 and 10 minutes. At most two cross at once, at the slower one's pace, a"
+    },
+    {
+      "original_id": "Q013",
+      "verdict": "REPLACE",
+      "issue": "Childish lateral riddle",
+      "reason": "The Monopoly riddle is a gotcha: no reasoning, the answer depends on guessing the setting.",
+      "now_id": "BC-019",
+      "now_slot": "2026-12-09 08:30",
+      "now_question": "WWII: bombers that returned had bullet holes mostly in the wings and tail, and very few in the engines. Where should extra armour go?"
+    },
+    {
+      "original_id": "Q014",
+      "verdict": "REPLACE",
+      "issue": "Open-ended, many answers",
+      "reason": "Has many valid answers, so it can't have a clean reveal in a multiple-choice video.",
+      "now_id": "BC-005",
+      "now_slot": "2026-12-04 13:30",
+      "now_question": "Find the missing number. 5 · 3 → 34 4 · 6 → 52 7 · 2 → ?"
+    },
+    {
+      "original_id": "Q015",
+      "verdict": "KEEP",
+      "issue": "Reworded",
+      "reason": "Correct (99/594 ≈ 16.7%). Strong counterintuitive prime-time puzzle.",
+      "now_id": "BC-009",
+      "now_slot": "2026-12-05 18:30",
+      "now_question": "A disease affects 1% of people. A test catches 99% of cases, but also flags 5% of healthy people. You test positive. What's the chance you'r"
+    },
+    {
+      "original_id": "Q016",
+      "verdict": "REPLACE",
+      "issue": "Duplicate rule",
+      "reason": "'×2 + 2' is the same idea as Q011, Q037 and Q054.",
+      "now_id": "BC-024",
+      "now_slot": "2026-12-10 18:30",
+      "now_question": "What comes next? 61, 52, 63, 94, 46, ?"
+    },
+    {
+      "original_id": "Q017",
+      "verdict": "REPLACE",
+      "issue": "Ambiguous",
+      "reason": "B says nothing, so B can't be 'truthful' or 'lying'. The question has no defined answer.",
+      "now_id": "BC-056",
+      "now_slot": "2026-12-21 13:30",
+      "now_question": "Knights always tell the truth; knaves always lie. A: \"At least one of B and C is a knave.\" B: \"C is a knave.\" C: \"A is a knight.\" Who is the"
+    },
+    {
+      "original_id": "Q018",
+      "verdict": "REPLACE",
+      "issue": "Textbook calculus",
+      "reason": "A school optimisation exercise. Correct (25 × 50 m) but dry, and it needs calculus to justify.",
+      "now_id": "BC-015",
+      "now_slot": "2026-12-07 18:30",
+      "now_question": "A wheel has 6 sectors in a ring: 2 neighbouring LOSE sectors, 4 SAFE. It was spun at random and stopped on SAFE. Next turn: move it one sect"
+    },
+    {
+      "original_id": "Q019",
+      "verdict": "KEEP",
+      "issue": "Answer made countable",
+      "reason": "Correct. Changed to 'how many stay open?' (10) so it works as multiple choice.",
+      "now_id": "BC-049",
+      "now_slot": "2026-12-19 08:30",
+      "now_question": "100 doors start closed. Person 1 toggles every door, person 2 every 2nd door, person 3 every 3rd, … up to person 100. How many doors end up "
+    },
+    {
+      "original_id": "Q020",
+      "verdict": "KEEP",
+      "issue": "Unchanged in substance",
+      "reason": "Correct (2/5). Good conditional-probability step.",
+      "now_id": "BC-008",
+      "now_slot": "2026-12-05 13:30",
+      "now_question": "Two fair dice are rolled. You're told the total is 8. What is the probability that at least one die shows a 3?"
+    },
+    {
+      "original_id": "Q021",
+      "verdict": "REPLACE",
+      "issue": "Overused trick (CRT) + mis-graded",
+      "reason": "Bat-and-ball is the most famous Cognitive Reflection Test question, and it was labelled Hard.",
+      "now_id": "BC-001",
+      "now_slot": "2026-12-03 08:30",
+      "now_question": "You drive to a city at 30 km/h and drive straight back on the same road at 60 km/h. What is your average speed for the whole trip?"
+    },
+    {
+      "original_id": "Q022",
+      "verdict": "KEEP",
+      "issue": "Re-graded",
+      "reason": "Correct (301). Medium analytical, not easy. Mislabelled 'Number pattern'.",
+      "now_id": "BC-044",
+      "now_slot": "2026-12-17 13:30",
+      "now_question": "Find the smallest positive whole number that leaves remainder 1 when divided by 2, 3, 4, 5 and 6 — and is exactly divisible by 7."
+    },
+    {
+      "original_id": "Q023",
+      "verdict": "REPLACE",
+      "issue": "Too easy",
+      "reason": "The clues spell out the full order B-A-C-D-E directly. There's nothing to deduce.",
+      "now_id": "BC-037",
+      "now_slot": "2026-12-15 08:30",
+      "now_question": "Asha, Ben, Chen and Dev sit in a row of four seats. • Ben is not at either end. • Asha sits immediately right of Dev. • Chen is somewhere le"
+    },
+    {
+      "original_id": "Q024",
+      "verdict": "REPLACE",
+      "issue": "Textbook + mis-graded",
+      "reason": "A routine combinations exercise (2/5) labelled Hard.",
+      "now_id": "BC-026",
+      "now_slot": "2026-12-11 13:30",
+      "now_question": "Three people check their hats. The hats are handed back completely at random. What's the probability that nobody gets their own hat?"
+    },
+    {
+      "original_id": "Q025",
+      "verdict": "REPLACE",
+      "issue": "Textbook",
+      "reason": "A routine pipes-and-cisterns exam question.",
+      "now_id": "BC-047",
+      "now_slot": "2026-12-18 13:30",
+      "now_question": "10 people, including you and your best friend, sit at random around a round table. What's the probability you sit next to each other?"
+    },
+    {
+      "original_id": "Q026",
+      "verdict": "KEEP",
+      "issue": "Reworded",
+      "reason": "Correct (312211). A great 'aha' pattern.",
+      "now_id": "BC-014",
+      "now_slot": "2026-12-07 13:30",
+      "now_question": "What comes next? 1 11 21 1211 111221 ?"
+    },
+    {
+      "original_id": "Q027",
+      "verdict": "REPLACE",
+      "issue": "Duplicate concept",
+      "reason": "Same painted-cube idea as Q009.",
+      "now_id": "BC-030",
+      "now_slot": "2026-12-12 18:30",
+      "now_question": "A wooden cube is cut into 27 equal small cubes. You may rearrange the pieces between cuts. What is the fewest number of straight cuts needed"
+    },
+    {
+      "original_id": "Q028",
+      "verdict": "KEEP",
+      "issue": "Reworded",
+      "reason": "Correct (black, checked by possible-worlds search). Strong prime-time deduction.",
+      "now_id": "BC-036",
+      "now_slot": "2026-12-14 18:30",
+      "now_question": "5 hats: 3 black, 2 white. A, B, C each wear one. A sees B and C; B sees only C; C sees no one. A: \"I don't know my colour.\" B: \"I don't know"
+    },
+    {
+      "original_id": "Q029",
+      "verdict": "KEEP",
+      "issue": "Wording hardened",
+      "reason": "Correct (2/3). Added that the host always opens a goat door, which the answer depends on.",
+      "now_id": "BC-035",
+      "now_slot": "2026-12-14 13:30",
+      "now_question": "Three doors: one car, two goats. You pick Door 1. The host, who knows where the car is, always opens a goat door you didn't pick — he opens "
+    },
+    {
+      "original_id": "Q030",
+      "verdict": "REPLACE",
+      "issue": "Textbook algebra",
+      "reason": "A digit-reversal equation from school algebra. Q055 is the same type.",
+      "now_id": "BC-059",
+      "now_slot": "2026-12-22 13:30",
+      "now_question": "How many zeros are at the end of 100! (that is, 1 × 2 × 3 × … × 100)?"
+    },
+    {
+      "original_id": "Q031",
+      "verdict": "KEEP",
+      "issue": "Names added",
+      "reason": "Correct (A, checked by exhaustive case check). Good, short and elegant.",
+      "now_id": "BC-031",
+      "now_slot": "2026-12-13 08:30",
+      "now_question": "A key is missing. Asha: \"I didn't take it.\" Ben: \"Chen took it.\" Chen: \"Ben is lying.\" Exactly one statement is true. Who took the key?"
+    },
+    {
+      "original_id": "Q032",
+      "verdict": "REPLACE",
+      "issue": "Poor video fit",
+      "reason": "Water jugs is very well known and the answer is a long procedure, so there's no clean reveal.",
+      "now_id": "BC-055",
+      "now_slot": "2026-12-21 08:30",
+      "now_question": "21 sticks. You and a friend take turns removing 1, 2 or 3 sticks. Whoever takes the last stick wins. You go first. How many should you take "
+    },
+    {
+      "original_id": "Q033",
+      "verdict": "KEEP",
+      "issue": "Reworded",
+      "reason": "Correct (252). A good hard pattern.",
+      "now_id": "BC-018",
+      "now_slot": "2026-12-08 18:30",
+      "now_question": "What comes next? 2, 12, 36, 80, 150, ?"
+    },
+    {
+      "original_id": "Q034",
+      "verdict": "REPLACE",
+      "issue": "Textbook",
+      "reason": "Routine card probability (4/13) with no twist.",
+      "now_id": "BC-041",
+      "now_slot": "2026-12-16 13:30",
+      "now_question": "How many people need to be in a room for a better-than-even chance that two of them share a birthday?"
+    },
+    {
+      "original_id": "Q035",
+      "verdict": "REPLACE",
+      "issue": "Duplicate concept",
+      "reason": "+20%/−20% is the same idea as Q036 and close to Q049. Q049 kept.",
+      "now_id": "BC-007",
+      "now_slot": "2026-12-05 08:30",
+      "now_question": "You flip a fair coin 10 times. Which exact result is more likely? A: H H H H H H H H H H B: H T T H T H H T H T"
+    },
+    {
+      "original_id": "Q036",
+      "verdict": "REPLACE",
+      "issue": "Duplicate + mis-graded",
+      "reason": "The same idea as Q035 with bigger numbers, labelled Hard.",
+      "now_id": "BC-003",
+      "now_slot": "2026-12-03 18:30",
+      "now_question": "You have 100 kg of potatoes that are 99% water. You leave them to dry until they are 98% water. How much do they weigh now?"
+    },
+    {
+      "original_id": "Q037",
+      "verdict": "REPLACE",
+      "issue": "Duplicate rule",
+      "reason": "'×2 + 1', the same idea as Q011, Q016 and Q054.",
+      "now_id": "BC-021",
+      "now_slot": "2026-12-09 18:30",
+      "now_question": "What comes next? 3, 3, 5, 4, 4, 3, 5, 5, 4, ?"
+    },
+    {
+      "original_id": "Q038",
+      "verdict": "KEEP",
+      "issue": "Options added",
+      "reason": "Correct. Classic two-guards logic, now with four options.",
+      "now_id": "BC-053",
+      "now_slot": "2026-12-20 13:30",
+      "now_question": "Two doors: one to freedom, one to a trap. Two guards know which is which. One always lies, one always tells the truth — you don't know who's"
+    },
+    {
+      "original_id": "Q039",
+      "verdict": "REPLACE",
+      "issue": "Too direct",
+      "reason": "Expected wait for a 6 is simply 1/p = 6. No insight, and it overlaps Q046.",
+      "now_id": "BC-048",
+      "now_slot": "2026-12-18 18:30",
+      "now_question": "On average, how many rolls of a fair die does it take to see all six faces at least once?"
+    },
+    {
+      "original_id": "Q040",
+      "verdict": "REPLACE",
+      "issue": "Trivial + duplicate concept",
+      "reason": "Small remainder puzzle solvable by listing. Q022 covers this idea better.",
+      "now_id": "BC-046",
+      "now_slot": "2026-12-18 08:30",
+      "now_question": "How many squares of any size are there on a standard 8×8 chessboard?"
+    },
+    {
+      "original_id": "Q041",
+      "verdict": "REPLACE",
+      "issue": "Trivial",
+      "reason": "Two-colour sock pigeonhole (3) is very well known and too easy. Upgraded to the left/right glove version.",
+      "now_id": "BC-043",
+      "now_slot": "2026-12-17 08:30",
+      "now_question": "A drawer has 6 pairs of black gloves and 6 pairs of white gloves, all mixed. In the dark, how many gloves must you take to guarantee a weara"
+    },
+    {
+      "original_id": "Q042",
+      "verdict": "REPLACE",
+      "issue": "Duplicate",
+      "reason": "Same as Q002 (at least one of three, 1/7), and has the same wording problem as Q010.",
+      "now_id": "BC-027",
+      "now_slot": "2026-12-11 18:30",
+      "now_question": "Which bet is more likely to win? A: at least one 6 in 4 rolls of a die. B: at least one double-6 in 24 rolls of two dice."
+    },
+    {
+      "original_id": "Q043",
+      "verdict": "KEEP",
+      "issue": "Options added",
+      "reason": "Correct. An elegant one-weighing strategy.",
+      "now_id": "BC-029",
+      "now_slot": "2026-12-12 13:30",
+      "now_question": "10 bags of coins. One bag is all fakes at 9 g; real coins weigh 10 g. You get ONE reading of a digital scale. How do you find the fake bag?"
+    },
+    {
+      "original_id": "Q044",
+      "verdict": "REPLACE",
+      "issue": "Trivial",
+      "reason": "Doubling sequence. No thinking needed.",
+      "now_id": "BC-013",
+      "now_slot": "2026-12-07 08:30",
+      "now_question": "Fold a square sheet of paper in half three times. Punch one hole through all the layers, then unfold it. How many holes are there?"
+    },
+    {
+      "original_id": "Q045",
+      "verdict": "REPLACE",
+      "issue": "Duplicate",
+      "reason": "Same as Q006 (heavy ball, 2 weighings).",
+      "now_id": "BC-039",
+      "now_slot": "2026-12-15 18:30",
+      "now_question": "Using a balance scale, with weights allowed on both pans, what is the fewest number of weights needed to weigh every whole number of kilogra"
+    },
+    {
+      "original_id": "Q046",
+      "verdict": "KEEP",
+      "issue": "Re-graded Easy→Prime",
+      "reason": "Correct (6, checked by simulation). It was labelled Easy–Medium, but it's one of the hardest in the set.",
+      "now_id": "BC-051",
+      "now_slot": "2026-12-19 18:30",
+      "now_question": "You flip a fair coin until you get two Heads in a row. On average, how many flips does that take?"
+    },
+    {
+      "original_id": "Q047",
+      "verdict": "REPLACE",
+      "issue": "WRONG ANSWER",
+      "reason": "The stated answer 633 breaks two of its own clues: the tens digit should be 6, and the digits add to 12, not 15. The correct answer is 663. A textbook digit puzzle in any case.",
+      "now_id": "BC-032",
+      "now_slot": "2026-12-13 13:30",
+      "now_question": "In one full day (24 hours), how many times do the hour hand and minute hand exactly overlap?"
+    },
+    {
+      "original_id": "Q048",
+      "verdict": "KEEP",
+      "issue": "Made multiple-choice",
+      "reason": "Correct (≈31.18%). The best prime-time strategy puzzle in the set.",
+      "now_id": "BC-060",
+      "now_slot": "2026-12-22 18:30",
+      "now_question": "100 prisoners, 100 boxes, each hiding one prisoner's number. Each prisoner may open 50 boxes. All go free only if EVERY prisoner finds their"
+    },
+    {
+      "original_id": "Q049",
+      "verdict": "KEEP",
+      "issue": "Moved to Quick",
+      "reason": "Correct (33⅓%). The best of the three percentage puzzles.",
+      "now_id": "BC-016",
+      "now_slot": "2026-12-08 08:30",
+      "now_question": "A price drops by 25%. By what percentage must the new price rise to get back to the original?"
+    },
+    {
+      "original_id": "Q050",
+      "verdict": "KEEP",
+      "issue": "Reworded",
+      "reason": "Correct (84). Good second-order pattern.",
+      "now_id": "BC-011",
+      "now_slot": "2026-12-06 13:30",
+      "now_question": "What comes next? 1, 4, 10, 20, 35, 56, ?"
+    },
+    {
+      "original_id": "Q051",
+      "verdict": "KEEP",
+      "issue": "Question rephrased",
+      "reason": "Correct. 'Is there a consistent assignment?' changed to 'What are A and B?' for a cleaner reveal.",
+      "now_id": "BC-034",
+      "now_slot": "2026-12-14 08:30",
+      "now_question": "Knights always tell the truth; knaves always lie. A says: \"B and I are the same type.\" B says: \"A and I are different types.\" What are A and"
+    },
+    {
+      "original_id": "Q052",
+      "verdict": "REPLACE",
+      "issue": "Duplicate",
+      "reason": "A Monty Hall variant that repeats Q029.",
+      "now_id": "BC-033",
+      "now_slot": "2026-12-13 18:30",
+      "now_question": "Hospital A saves 78% of patients; Hospital B saves 51%. Mild cases: A 90%, B 95%. Severe cases: A 30%, B 40%. You have a mild case. Which ho"
+    },
+    {
+      "original_id": "Q053",
+      "verdict": "REPLACE",
+      "issue": "Trivial",
+      "reason": "P(die > 4) = 1/3. Primary-school level.",
+      "now_id": "BC-017",
+      "now_slot": "2026-12-08 13:30",
+      "now_question": "How many rectangles of any size (squares count too) are in a 3×3 grid?"
+    },
+    {
+      "original_id": "Q054",
+      "verdict": "REPLACE",
+      "issue": "Duplicate rule + mis-graded",
+      "reason": "'×2 − 1' again, labelled Hard.",
+      "now_id": "BC-054",
+      "now_slot": "2026-12-20 18:30",
+      "now_question": "A stick is broken at two points chosen completely at random. What is the probability that the three pieces can form a triangle?"
+    },
+    {
+      "original_id": "Q055",
+      "verdict": "REPLACE",
+      "issue": "Textbook algebra",
+      "reason": "The same digit-reversal type as Q030.",
+      "now_id": "BC-052",
+      "now_slot": "2026-12-20 08:30",
+      "now_question": "What is the smallest number of Friday the 13ths that any calendar year can have?"
+    },
+    {
+      "original_id": "Q056",
+      "verdict": "REPLACE",
+      "issue": "Trivial",
+      "reason": "A one-step weekday riddle.",
+      "now_id": "BC-045",
+      "now_slot": "2026-12-17 18:30",
+      "now_question": "The Lion lies on Mon, Tue, Wed and tells the truth otherwise. The Unicorn lies on Thu, Fri, Sat. One day both say: \"Yesterday was one of my "
+    },
+    {
+      "original_id": "Q057",
+      "verdict": "REPLACE",
+      "issue": "Trivial + mis-graded",
+      "reason": "LCM(8,12) = 24, labelled Hard.",
+      "now_id": "BC-006",
+      "now_slot": "2026-12-04 18:30",
+      "now_question": "A rope wraps tightly around Earth's equator. You add just 1 metre to its length and lift it evenly all the way round. How big is the gap und"
+    },
+    {
+      "original_id": "Q058",
+      "verdict": "REPLACE",
+      "issue": "Childish trick",
+      "reason": "'All but 8 die' is a wordplay gotcha, not reasoning.",
+      "now_id": "BC-042",
+      "now_slot": "2026-12-16 18:30",
+      "now_question": "\"The product of my 3 daughters' ages is 36.\" — \"Not enough.\" \"Their sum is the house number next door.\" He looks: \"Still not enough.\" \"My el"
+    },
+    {
+      "original_id": "Q059",
+      "verdict": "REPLACE",
+      "issue": "Too easy + duplicate",
+      "reason": "n(n+1) is an easier version of Q033's idea.",
+      "now_id": "BC-057",
+      "now_slot": "2026-12-21 18:30",
+      "now_question": "A list has 100 statements. #1: \"Exactly 1 statement here is false.\" #2: \"Exactly 2 are false.\" … #100: \"Exactly 100 are false.\" Which statem"
+    },
+    {
+      "original_id": "Q060",
+      "verdict": "REPLACE",
+      "issue": "Trivial + mis-graded",
+      "reason": "6/10 blue marbles, labelled Hard.",
+      "now_id": "BC-038",
+      "now_slot": "2026-12-15 13:30",
+      "now_question": "A coach praises players after their best game and criticises them after their worst. Praised players usually play worse next time; criticise"
+    }
+  ]
+}
