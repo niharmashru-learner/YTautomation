@@ -18,12 +18,21 @@ def call(action, retries=3, **payload):
             r = httpx.post(os.environ['APPS_SCRIPT_URL'], content=json.dumps(body), headers={'Content-Type': 'application/json'},
                            follow_redirects=True, timeout=180)
             r.raise_for_status()
+            if 'application/json' not in r.headers.get('content-type', ''):
+                txt = r.text[:3000].lower()
+                if 'accounts.google.com' in txt or 'sign in' in txt or 'signin' in txt:
+                    raise RuntimeError("Apps Script asked for a Google sign-in: set Deploy > Manage deployments > Who has access = 'Anyone', then New version > Deploy")
+                if 'script function not found' in txt:
+                    raise RuntimeError('Apps Script has no doGet/doPost: paste Code.gs, Save, then Deploy > Manage deployments > New version')
+                raise RuntimeError(f'Apps Script did not return JSON (HTTP {r.status_code}). Check that APPS_SCRIPT_URL is the /exec web app URL.')
             js = r.json()
             if not js.get('ok', False) and 'skipped' not in js:
                 raise RuntimeError(js.get('error', 'unknown error'))
             return js
         except Exception as ex:
-            last = ex; time.sleep(3 * (i + 1))
+            last = ex
+            if 'bad key' in str(ex) or 'sign-in' in str(ex) or 'doGet' in str(ex): break   # retrying won't help
+            time.sleep(3 * (i + 1))
     raise RuntimeError(f'Apps Script {action} failed: {last}')
 
 
