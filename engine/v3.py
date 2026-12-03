@@ -90,8 +90,10 @@ def build_timeline(script, cache, cd_len=5.0, hold=0.0, speed=SPEED):
 
 # ======================= shared visual pieces =======================
 def answer_num(q):
-    m = re.match(r'^\s*(\d+(?:\.\d+)?)\s*(.*)$', q['answer_text'])
-    return (float(m.group(1)), m.group(2).strip()) if m else (None, None)
+    t = q['answer_text']
+    m = re.search(r'(\d+(?:\.\d+)?)\s*(°|%|km/h|kg|cm|mm|min|m\b|h\b)?', t)
+    if not m or re.search(r'[A-Za-z]{4,}', re.sub(r'about|km/h|min', '', t, flags=re.I)): return (None, None)
+    return float(m.group(1)), ((m.group(2) or '') if m.group(2) != '°' else '°')
 
 
 def option_cards(im, t, q, t_in, state=None, k=0.0, top=1030):
@@ -130,11 +132,15 @@ def option_cards(im, t, q, t_in, state=None, k=0.0, top=1030):
 def countup(d, t, t0, q, cy=690, size=400):
     v, unit = answer_num(q)
     if v is None:
-        d.text((W / 2, cy), q['answer_key'], font=F('black', size), fill=YE, anchor='mm'); return
+        f, L, lh = fit(q['answer_text'], 900, size, 150, 70)
+        e = ease(seg(t, t0 + 0.1, t0 + 0.5)); y0 = cy - len(L) * lh / 2
+        for i, l in enumerate(L): d.text((W / 2, y0 + i * lh + lh / 2 + (1 - e) * 30), l, font=f, fill=YE, anchor='mm')
+        return
     k = ease(seg(t, t0 + 0.1, t0 + 0.9)); cur = v * k
-    s = f"{cur:.1f}" if v != int(v) else str(int(round(cur)))
+    s = (f"{cur:.1f}" if v != int(v) else str(int(round(cur)))) + ('°' if unit == '°' else '')
+    if 'about' in q['answer_text'].lower(): s = '≈' + s
     d.text((W / 2, cy), s, font=F('black', size), fill=YE, anchor='mm')
-    if unit: d.text((W / 2, cy + size * 0.54), unit, font=F('black', 84), fill=IV, anchor='mm')
+    if unit and unit != '°': d.text((W / 2, cy + size * 0.54), unit, font=F('black', 84), fill=IV, anchor='mm')
     b = seg(t, t0 + 0.85, t0 + 1.45)
     if 0 < b < 1:
         for i in range(12):
@@ -461,7 +467,195 @@ class PotatoStage(Stage):
         d.text((700, y - 30), '99%', font=F('black', 64), fill=CB, anchor='mm')
 
 
-STAGES = {'avg_speed': SpeedStage, 'seq_sqdiff': SequenceStage, 'potato': PotatoStage}
+
+# ---------------------------------------------------------------- Day 2 stages
+def clock_xy(cx, cy, r, deg):
+    a = math.radians(deg); return cx + r * math.sin(a), cy - r * math.cos(a)
+
+
+def draw_clock(d, cx, cy, r, hour_deg, min_deg, wedge=0.0, arc30=0.0, hi_min=0.0):
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=CARD, outline=IV, width=8)
+    for i in range(60):
+        a = i * 6; L = 34 if i % 5 == 0 else 14
+        x1, y1 = clock_xy(cx, cy, r - 16, a); x2, y2 = clock_xy(cx, cy, r - 16 - L, a)
+        d.line([(x1, y1), (x2, y2)], fill=IV if i % 5 == 0 else GR, width=6 if i % 5 == 0 else 3)
+    for n in range(1, 13):
+        x, y = clock_xy(cx, cy, r - 92, n * 30); d.text((x, y), str(n), font=F('black', int(r * 0.17)), fill=IV, anchor='mm')
+    if arc30 > 0:   # the 30 degrees between 3 and 4
+        d.pieslice([cx - r + 6, cy - r + 6, cx + r - 6, cy + r - 6], 0, 30 * arc30, fill=(40, 58, 120))
+    if wedge > 0:   # 7.5 degree gap, drawn exactly
+        d.pieslice([cx - r + 6, cy - r + 6, cx + r - 6, cy + r - 6], 0, (hour_deg - 90) * wedge, fill=YE)
+    hx, hy = clock_xy(cx, cy, r * 0.55, hour_deg); mx, my = clock_xy(cx, cy, r * 0.82, min_deg)
+    d.line([(cx, cy), (mx, my)], fill=OR if hi_min > 0 else IV, width=14)
+    d.line([(cx, cy), (hx, hy)], fill=CB, width=22)
+    d.ellipse([cx - 20, cy - 20, cx + 20, cy + 20], fill=IV)
+
+
+class ClockStage(Stage):
+    ring_cy, ring_r, reveal_cy, reveal_size = 720, 200, 700, 380
+
+    def hook(self, im, d, t):
+        T = self.T; k = ease(seg(t, 0.0, 1.1))
+        m = 360 * 3 * k + 90 * k; h = m / 12            # hands spin, landing on 3:15
+        draw_clock(d, W / 2, 900, 360, (90 + 7.5) * k if k < 1 else 97.5, m % 360 if k < 1 else 90)
+        a = ease(seg(t, 1.0, 1.35))
+        if a > 0:
+            d.text((W / 2, 380 + (1 - a) * 30), '0°?', font=F('black', int(220 * lerp(1.4, 1, a))), fill=YE, anchor='mm')
+        fade(im, seg(t, T['hook_end'] - 0.25, T['hook_end']) * 0.85)
+
+    def puzzle(self, im, d, t):
+        T = self.T; Q = T['q']
+        kinetic(d, t, Q[0][0], ['It\'s exactly {3:15}'], F('black', 96), 90, 260, 110, rate=0.12)
+        if t >= Q[1][0]: kinetic(d, t, Q[1][0], ['Angle between', 'the hands = {?}'], F('black', 80), 90, 400, 94, rate=0.1)
+        k = ease_io(seg(t, Q[0][0], Q[0][1] + 0.4))      # hands move from 12:00 to 3:15 while it is said
+        draw_clock(d, W / 2, 1100, 330, 97.5 * k, 450 * k % 360 if k < 1 else 90)
+
+    def options_header(self, im, d, t):
+        d.text((90, 250), 'Angle at 3:15 = ?', font=F('black', 88), fill=IV)
+    reveal_header = options_header
+
+    def explain(self, im, d, t):
+        T = self.T; E = T['e']
+        chip(d, 90 + 170, 255, 'ANSWER  7.5°', OR, F('black', 50), IV, 44)
+        hi = 1.0 if E[0][0] <= t < E[1][0] + 0.3 else 0.0
+        move = ease(seg(t, E[1][0], E[1][0] + 1.2))     # hour hand slides from 3 to its real place
+        arc = ease(seg(t, E[2][0], E[2][0] + 0.6)); wed = ease(seg(t, E[3][0], E[3][0] + 0.6))
+        draw_clock(d, W / 2, 800, 380, 90 + 7.5 * move, 90, wedge=wed, arc30=arc, hi_min=hi)
+        if arc > 0: d.text((W / 2 + 250, 940), '30°', font=F('black', 60), fill=IV, anchor='mm')
+        if t >= E[3][0]:
+            g = ease(seg(t, E[3][0], E[3][0] + 0.5)); f = F('black', 96)
+            d.text((W / 2, 1300 + (1 - g) * 30), '¼ × 30° = 7.5°', font=f, fill=YE, anchor='mm')
+
+    def hero(self, im, d, y): draw_clock(d, W / 2, y + 300, 300, 97.5, 90, wedge=1, arc30=1)
+
+
+class GridStage(Stage):
+    ring_cy, ring_r, reveal_cy, reveal_size = 870, 150, 880, 300
+    ROWS = [(5, 3, '34'), (4, 6, '52'), (7, 2, '?')]
+
+    def row(self, d, y, a, b, res, k=1.0, big=True, reveal=None):
+        if k <= 0: return
+        tw_, th = (150, 150) if big else (110, 104); f = F('black', 80 if big else 58)
+        x = 90 - (1 - ease(k)) * 200
+        for i, v in enumerate((a, b)):
+            xx = x + i * (tw_ + 24)
+            d.rounded_rectangle([xx, y, xx + tw_, y + th], 20, fill=CARD, outline=(84, 86, 98), width=3)
+            d.text((xx + tw_ / 2, y + th / 2), str(v), font=f, fill=IV, anchor='mm')
+        ax = x + 2 * (tw_ + 24) + 20
+        d.text((ax + 50, y + th / 2), '→', font=f, fill=GR, anchor='mm')
+        rx = ax + 120; rw = 230 if big else 170
+        q = res == '?' and reveal is None
+        d.rounded_rectangle([rx, y, rx + rw, y + th], 20, fill=IV if q else (OR if reveal else CARD), outline=IV if q else (84, 86, 98), width=3)
+        d.text((rx + rw / 2, y + th / 2), reveal if reveal else res, font=f, fill=OR if q else IV, anchor='mm')
+
+    def hook(self, im, d, t):
+        T = self.T
+        for i, (a, b, r) in enumerate(self.ROWS): self.row(d, 640 + i * 200, a, b, r, seg(t, 0.1 + i * 0.2, 0.5 + i * 0.2))
+        text = ' '.join(s for _, s in self.S['hook']); f, L, lh = fit(text, 900, 300, 96, 64)
+        kinetic(d, t, 0.6, L, f, 90, 280, lh, rate=0.09)
+        fade(im, seg(t, T['hook_end'] - 0.25, T['hook_end']) * 0.85)
+
+    def puzzle(self, im, d, t):
+        T = self.T; Q = T['q']
+        kinetic(d, t, Q[0][0], ['Find the', '{missing number}'], F('black', 100), 90, 260, 116, rate=0.12)
+        for i, (a, b, r) in enumerate(self.ROWS):
+            self.row(d, 620 + i * 210, a, b, r, seg(t, Q[i + 1][0], Q[i + 1][0] + 0.5))
+        if t > Q[3][1]:
+            p = 4 + 3 * abs(math.sin(t * 5)); x = 90 + 2 * 174 + 140
+            d.rounded_rectangle([x - 8, 620 + 420 - 8, x + 238, 620 + 420 + 158], 26, outline=YE, width=int(p))
+
+    def options_header(self, im, d, t, reveal=None):
+        d.text((90, 240), 'Find the missing number', font=F('black', 64), fill=IV)
+        for i, (a, b, r) in enumerate(self.ROWS): self.row(d, 340 + i * 124, a, b, r, big=False, reveal=reveal if i == 2 else None)
+
+    def reveal_header(self, im, d, t):
+        self.options_header(im, d, t, reveal='53' if t >= self.T['r0'] + 0.3 else None)
+
+    def explain(self, im, d, t):
+        T = self.T; E = T['e']
+        chip(d, 90 + 130, 255, 'ANSWER  53', OR, F('black', 50), IV, 44)
+        a0 = ease(seg(t, E[0][0], E[0][0] + 0.5))
+        if a0 > 0: d.text((90, 360 + (1 - a0) * 20), 'a² + b²', font=F('black', 110), fill=YE)
+        for i, (a, b, r) in enumerate(self.ROWS):
+            y = 560 + i * 280; k = seg(t, E[i + 1][0], E[i + 1][0] + 0.9)
+            self.row(d, y, a, b, r if i < 2 else '?', big=False, reveal='53' if (i == 2 and k >= 1) else None)
+            if k > 0:
+                g = ease(k); f = F('black', 70)
+                txt = f"{a}² + {b}² = {a*a} + {b*b} = {a*a + b*b}"
+                cut = max(1, int(len(txt) * g))
+                d.text((90, y + 130), txt[:cut], font=f, fill=YE if i == 2 else IV)
+
+    def hero(self, im, d, y):
+        for i, (a, b, r) in enumerate(self.ROWS): self.row(d, y + 40 + i * 190, a, b, r)
+
+
+class RopeStage(Stage):
+    ring_cy, ring_r, reveal_cy, reveal_size = 690, 190, 690, 300
+
+    def earth(self, d, cx, cy, r, gap=0.0, rope=True, label=None):
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(38, 74, 170))
+        for k in (0.35, 0.7):     # latitude lines
+            d.arc([cx - r, cy - r * k, cx + r, cy + r * k], 0, 360, fill=(60, 100, 200), width=3)
+        d.ellipse([cx - r * 0.35, cy - r, cx + r * 0.35, cy + r], outline=(60, 100, 200), width=3)
+        for (ox, oy, rw, rh) in ((-0.35, -0.25, 0.32, 0.22), (0.2, 0.1, 0.28, 0.34), (-0.1, 0.45, 0.2, 0.14)):
+            d.ellipse([cx + ox * r - rw * r, cy + oy * r - rh * r, cx + ox * r + rw * r, cy + oy * r + rh * r], fill=(64, 150, 96))
+        if rope:
+            R = r + 6 + gap
+            d.ellipse([cx - R, cy - R, cx + R, cy + R], outline=OR, width=8)
+        if label and gap > 6:
+            x = cx + r * math.cos(-0.5); y = cy + r * math.sin(-0.5); x2 = cx + (r + gap) * math.cos(-0.5); y2 = cy + (r + gap) * math.sin(-0.5)
+            d.line([(x, y), (x2, y2)], fill=YE, width=5)
+            d.text((x2 + 20, y2 - 10), label, font=F('black', 64), fill=YE, anchor='lm')
+
+    def hook(self, im, d, t):
+        T = self.T; k = ease(seg(t, 0.0, 0.6))
+        self.earth(d, W / 2, 1050, 380 * lerp(0.7, 1, k), rope=k > 0.5)
+        a = ease(seg(t, 0.7, 1.1))
+        if a > 0: d.text((W / 2, 470 + (1 - a) * 20), '+1 m', font=F('black', int(230 * lerp(1.4, 1, a))), fill=YE, anchor='mm')
+        fade(im, seg(t, T['hook_end'] - 0.25, T['hook_end']) * 0.85)
+
+    def puzzle(self, im, d, t):
+        T = self.T; Q = T['q']; f = F('black', 84)
+        kinetic(d, t, Q[0][0], ['Rope around', 'the {equator}'], f, 90, 240, 96, rate=0.1)
+        if t >= Q[1][0]: kinetic(d, t, Q[1][0], ['Add just {1 metre}'], f, 90, 440, 96, rate=0.1)
+        if t >= Q[3][0]: kinetic(d, t, Q[3][0], ['Gap = {?}'], f, 90, 540, 96, rate=0.1)
+        gap = 70 * ease_io(seg(t, Q[2][0], Q[2][1]))     # lifted (gap exaggerated for visibility)
+        self.earth(d, W / 2, 1110, 330, gap=gap, label='?' if gap > 20 else None)
+        if Q[1][0] <= t < Q[2][0] + 0.5:
+            d.text((W / 2, 1110 - 330 - 70), '+1 m of rope', font=F('black', 56), fill=OR, anchor='mm')
+
+    def options_header(self, im, d, t):
+        d.text((90, 250), 'Gap under the rope = ?', font=F('black', 76), fill=IV)
+    reveal_header = options_header
+
+    def explain(self, im, d, t):
+        T = self.T; E = T['e']
+        chip(d, 90 + 190, 255, 'ANSWER  ≈16 cm', OR, F('black', 50), IV, 44)
+        f = F('black', 70)
+        lines = [(E[0][0], 'C = 2π × r', IV), (E[1][0], '+1 m  →  r + 1 ÷ 2π', OR), (E[2][0], '1 ÷ 2π ≈ 0.16 m = 16 cm', YE)]
+        for i, (t0, txt, col) in enumerate(lines):
+            g = ease(seg(t, t0, t0 + 0.5))
+            if g > 0: d.text((90, 360 + i * 100 + (1 - g) * 20), txt, font=f, fill=col)
+        gap = 60 * ease(seg(t, E[2][0], E[2][0] + 0.8))
+        self.earth(d, 380, 1100, 270, gap=gap, label='16 cm' if gap > 10 else None)
+        s4 = E[3][0]
+        if t >= s4[0] if isinstance(s4, tuple) else t >= s4:
+            g = ease(seg(t, E[3][0], E[3][0] + 0.6)); bx, by, br = 840, 1240, 70 * g
+            d.ellipse([bx - br, by - br, bx + br, by + br], fill=IV)
+            for k in range(5):       # simple football patches
+                a = k * 72; px, py = bx + br * 0.55 * math.sin(math.radians(a)), by - br * 0.55 * math.cos(math.radians(a))
+                d.ellipse([px - br * 0.18, py - br * 0.18, px + br * 0.18, py + br * 0.18], fill=BG2)
+            if t >= E[4][0]:
+                gg = ease(seg(t, E[4][0], E[4][0] + 0.6)); R = br + 6 + 60 * gg
+                d.ellipse([bx - R, by - R, bx + R, by + R], outline=OR, width=6)
+                d.text((bx, by + R + 50), '16 cm too', font=F('black', 50), fill=YE, anchor='mm')
+
+    def hero(self, im, d, y): self.earth(d, W / 2, y + 330, 300, gap=40, label='?')
+
+
+STAGES = {'avg_speed': SpeedStage, 'seq_sqdiff': SequenceStage, 'potato': PotatoStage,
+          'clock_315': ClockStage, 'grid_sq': GridStage, 'rope': RopeStage}
+
 
 
 # ======================= frame composition =======================
@@ -513,7 +707,7 @@ def thumbs(stage, q, out_cover, out_yt):
 
 
 # ======================= QC =======================
-SCHEDULE_RE = re.compile(r'\b\d{1,2}:\d{2}\b|\bIST\b|Quick Curiosity|Analytical Challenge|Prime-?Time', re.I)
+SCHEDULE_RE = re.compile(r'\b(0?8:30|13:30|18:30)\b|\bIST\b|Quick Curiosity|Analytical Challenge|Prime-?Time', re.I)
 
 
 def qc_v3(video, q, T, cues, mixinfo, images, work, script):
