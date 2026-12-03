@@ -1,14 +1,18 @@
 name: Daily render
-run-name: "${{ github.event_name == 'schedule' && 'Daily 02:00 render' || format('Render {0}{1}', inputs.ids || inputs.date || 'today', inputs.force && ' (force)' || '') }}"
+run-name: "${{ github.event_name == 'schedule' && 'Scheduled catch-up (today + tomorrow)' || format('Render {0}{1}', inputs.ids || inputs.date || 'today', inputs.force && ' (force)' || '') }}"
 
 on:
   schedule:
-    # 20:30 UTC = 02:00 IST. Renders that day's three videos, uploads them to Google Drive and updates the Sheet.
-    - cron: '30 20 * * *'
+    # Four catch-up runs a day (IST): 02:07, 07:07, 12:07, 17:07. Each run makes any video for TODAY and TOMORROW
+    # that is not ready yet, so a missed or failed run is picked up by the next one. Finished videos are skipped.
+    - cron: '37 20 * * *'   # 02:07 IST
+    - cron: '37 1 * * *'    # 07:07 IST
+    - cron: '37 6 * * *'    # 12:07 IST
+    - cron: '37 11 * * *'   # 17:07 IST
   workflow_dispatch:
     inputs:
       date:
-        description: 'Date to render (YYYY-MM-DD, IST). Empty = today'
+        description: 'Date to render (YYYY-MM-DD, IST). Empty = today + tomorrow'
         required: false
         default: ''
       ids:
