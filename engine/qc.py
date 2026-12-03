@@ -3,7 +3,7 @@ import os, re, json, subprocess
 import numpy as np
 from PIL import Image
 
-ALLOW = set("""kilometres metres centimetres colour colours armour criticises criticised labelled relabel neighbouring
+ALLOW = set("""kilometres metre metres centimetres colour colours armour criticises criticised labelled relabel neighbouring
 favourite organise realise analyse travelling modelling grey practise centre litre litres tonnes
 km kg mm cm min h g ist knave knaves knight knights asha chen dev ben tt ttt hhh hht bca cab wwii méré chevalier
 de shorts reels lufs monty hall bayes simpson's simpsons regression nim ln pi bw rgb tiktok
