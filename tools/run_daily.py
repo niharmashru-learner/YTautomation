@@ -66,9 +66,10 @@ def main():
     if a.ids:
         targets = [e for e in cal['entries'] if e['question_id'] in [x.strip() for x in a.ids.split(',')]]
     else:
-        day = a.date or dt.datetime.now(IST).date().isoformat()
-        targets = [e for e in cal['entries'] if e['date'] == day]
-    if not targets:
+        today = dt.datetime.now(IST).date()
+        days = [a.date] if a.date else [today.isoformat(), (today + dt.timedelta(days=1)).isoformat()]   # look one day ahead
+        targets = [e for e in cal['entries'] if e['date'] in days]
+    if not targets and not gapps.enabled():
         print('nothing scheduled'); return 0
     sheet_status, sheet_has_video = {}, {}
     if gapps.enabled():
@@ -84,9 +85,8 @@ def main():
             for e in cal['entries']:                      # the Sheet is the calendar: follow its dates
                 if sheet_date.get(e['question_id']): e['date'] = sheet_date[e['question_id']]
             if not a.ids:
-                day = a.date or dt.datetime.now(IST).date().isoformat()
                 keep = [t for t in targets if t['question_id'] in retry_ids]
-                targets = [e for e in cal['entries'] if e['date'] == day] + [t for t in keep if t['date'] != day]
+                targets = [e for e in cal['entries'] if e['date'] in days] + [t for t in keep if t['date'] not in days]
             if retry_ids: print('retry requested in Sheet:', retry_ids)
         except Exception as ex:
             print('WARNING: could not read Sheet:', ex)
