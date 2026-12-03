@@ -27,11 +27,40 @@ def log_event(ev):
     with open(D('production_log.jsonl'), 'a', encoding='utf-8') as f: f.write(json.dumps(ev, ensure_ascii=False) + '\n')
 
 
+def preflight():
+    """Printed at the top of every GitHub run: which secrets were found and whether Apps Script answers."""
+    if os.environ.get('GITHUB_ACTIONS') != 'true':
+        return 0
+    if True:
+        url = os.environ.get('APPS_SCRIPT_URL', '').strip(); key = os.environ.get('APPS_SCRIPT_KEY', '').strip()
+        print('================ PREFLIGHT ================')
+        print('APPS_SCRIPT_URL found :', 'YES' if url else 'NO  <-- add repository secret named exactly APPS_SCRIPT_URL')
+        print('APPS_SCRIPT_KEY found :', 'YES' if key else 'NO  <-- add repository secret named exactly APPS_SCRIPT_KEY')
+        if url: print('URL looks right       :', 'YES' if url.startswith('https://script.google.com/macros/s/') and url.endswith('/exec') else 'NO  <-- must start https://script.google.com/macros/s/ and end with /exec')
+        problem = None
+        if not (url and key):
+            problem = 'Missing secret(s): see lines above.'
+        else:
+            try:
+                gapps.call('ping', retries=1); print('Apps Script answers  : YES, key accepted')
+            except Exception as ex:
+                msg = str(ex)
+                problem = ('API key rejected: APPS_SCRIPT_KEY must equal the API_KEY value in the Sheet Settings tab.' if 'bad key' in msg else msg)
+                print('Apps Script answers  : NO ->', problem)
+        print('===========================================')
+        if problem:
+            if os.environ.get('GITHUB_STEP_SUMMARY'):
+                open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write(f'## ❌ Preflight failed\n{problem}\n')
+            return 1
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--date', default=''); ap.add_argument('--ids', default=''); ap.add_argument('--force', action='store_true')
     ap.add_argument('--retries', type=int, default=2); ap.add_argument('--no-upload', action='store_true')
     a = ap.parse_args()
+    if preflight(): return 1
     cal = load('calendar.json', None); status = load('production_status.json', {})
     qs = {q['id']: q for q in load('questions.json', None)['questions']}
     if a.ids:
@@ -42,13 +71,6 @@ def main():
     if not targets:
         print('nothing scheduled'); return 0
     sheet_status, sheet_has_video = {}, {}
-    if os.environ.get('GITHUB_ACTIONS') == 'true' and not gapps.enabled():
-        print('ERROR: GitHub secrets APPS_SCRIPT_URL and APPS_SCRIPT_KEY are missing.\n'
-              'Add them in repo Settings > Secrets and variables > Actions, then run again.\n'
-              'Without them videos cannot reach Google Drive or the Sheet.')
-        if os.environ.get('GITHUB_STEP_SUMMARY'):
-            open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('## ❌ Missing secrets: APPS_SCRIPT_URL / APPS_SCRIPT_KEY\n')
-        return 1
     if gapps.enabled():
         try:
             retry_ids = gapps.call('retries')['ids']
