@@ -58,11 +58,11 @@
       "publish_at": "2026-12-03T08:30:00+05:30",
       "theme": "Quick Curiosity",
       "question_id": "BC-001",
-      "production_status": "FAILED",
-      "video_file": null,
-      "thumbnail_file": null,
-      "last_error": "['frame_rate_30: 17495040/583163']",
-      "attempts": 3,
+      "production_status": "COMPLETED",
+      "video_file": "videos/2026-12-03/BC-001/BC-001.mp4",
+      "thumbnail_file": "videos/2026-12-03/BC-001/BC-001_thumb_1280x720.jpg",
+      "last_error": null,
+      "attempts": 4,
       "approved_for_upload": false
     },
     {
@@ -81,7 +81,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "day": 1,
       "slot": "S3",
       "publish_time_ist": "18:30",
@@ -126,7 +126,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "day": 2,
       "slot": "S3",
       "publish_time_ist": "18:30",
@@ -171,7 +171,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "day": 3,
       "slot": "S3",
       "publish_time_ist": "18:30",
@@ -216,7 +216,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "day": 4,
       "slot": "S3",
       "publish_time_ist": "18:30",
@@ -261,7 +261,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "day": 5,
       "slot": "S3",
       "publish_time_ist": "18:30",
@@ -306,7 +306,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "day": 6,
       "slot": "S3",
       "publish_time_ist": "18:30",
@@ -351,7 +351,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "day": 7,
       "slot": "S3",
       "publish_time_ist": "18:30",
@@ -396,7 +396,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "day": 8,
       "slot": "S3",
       "publish_time_ist": "18:30",
@@ -441,7 +441,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "day": 9,
       "slot": "S3",
       "publish_time_ist": "18:30",
@@ -486,7 +486,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "day": 10,
       "slot": "S3",
       "publish_time_ist": "18:30",
@@ -531,7 +531,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "day": 11,
       "slot": "S3",
       "publish_time_ist": "18:30",
@@ -576,7 +576,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "day": 12,
       "slot": "S3",
       "publish_time_ist": "18:30",
@@ -621,7 +621,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "day": 13,
       "slot": "S3",
       "publish_time_ist": "18:30",
@@ -666,7 +666,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "day": 14,
       "slot": "S3",
       "publish_time_ist": "18:30",
@@ -711,7 +711,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "day": 15,
       "slot": "S3",
       "publish_time_ist": "18:30",
@@ -756,7 +756,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "day": 16,
       "slot": "S3",
       "publish_time_ist": "18:30",
@@ -801,7 +801,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "day": 17,
       "slot": "S3",
       "publish_time_ist": "18:30",
@@ -846,7 +846,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "day": 18,
       "slot": "S3",
       "publish_time_ist": "18:30",
@@ -891,7 +891,7 @@
       "approved_for_upload": false
     },
     {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "day": 19,
       "slot": "S3",
       "publish_time_ist": "18:30",

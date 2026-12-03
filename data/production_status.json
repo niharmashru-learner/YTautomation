@@ -1,13 +1,18 @@
 {
   "BC-001": {
-    "status": "FAILED",
+    "status": "COMPLETED",
     "duration": 37.97,
     "stage": "SpeedStage",
-    "finished": "2026-12-02T18:47:11+00:00",
-    "attempts": 3,
-    "last_error": [
-      "frame_rate_30: 17495040/583163"
-    ]
+    "finished": "2026-12-03T17:09:28+00:00",
+    "attempts": 4,
+    "last_error": null,
+    "storage": "gdrive",
+    "files": {
+      "BC-001.mp4": "1q7r2QSfhFMq_QuggtO9sgK-9EY237qo-",
+      "BC-001_cover_1080x1920.jpg": "1yVRw_HiycFCKv-m0-a1dcL2iov2sNQxA",
+      "BC-001_thumb_1280x720.jpg": "1V8QuEgIIgHJsi6cj2MZL4efySsUNyOJj",
+      "BC-001.srt": "1cUZNBKPfEgN3xQpkcCSo-5w1KbBLgpeg"
+    }
   },
   "BC-002": {
     "status": "COMPLETED",
