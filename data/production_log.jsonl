@@ -3,3 +3,4 @@
 {"id": "BC-001", "event": "attempt_failed", "attempt": 3, "error": ["frame_rate_30: 17495040/583163"], "at": "2026-12-03T05:45:39+00:00"}
 {"id": "BC-001", "event": "failed", "error": ["frame_rate_30: 17495040/583163"], "at": "2026-12-03T05:45:39+00:00"}
 {"id": "BC-001", "event": "completed", "duration": 37.97, "storage": "gdrive", "at": "2026-12-03T17:10:04+00:00"}
+{"id": "BC-002", "event": "completed", "duration": 32.96, "storage": "gdrive", "at": "2026-12-03T17:14:44+00:00"}

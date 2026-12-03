@@ -16,9 +16,18 @@
   },
   "BC-002": {
     "status": "COMPLETED",
-    "duration": 33.17,
+    "duration": 32.96,
     "stage": "SequenceStage",
-    "finished": "2026-12-02T18:47:51+00:00"
+    "finished": "2026-12-03T17:14:12+00:00",
+    "attempts": 1,
+    "storage": "gdrive",
+    "files": {
+      "BC-002.mp4": "1ZyiG_y5W2oLU_LlsglZxEM3gUoKwvCib",
+      "BC-002_cover_1080x1920.jpg": "1EvVWxlwTu7Z7JgtYkPFZ34k8fGetAbo0",
+      "BC-002_thumb_1280x720.jpg": "1xem6bUTAYUtJB00ydvCFE0NULwbGL91P",
+      "BC-002.srt": "164zcyU-UL8onSP8EIXcpJZ7drNTKeLSj"
+    },
+    "last_error": null
   },
   "BC-003": {
     "status": "COMPLETED",
