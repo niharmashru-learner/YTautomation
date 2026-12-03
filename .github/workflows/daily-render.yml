@@ -1,4 +1,5 @@
 name: Daily render
+run-name: "${{ github.event_name == 'schedule' && 'Daily 02:00 render' || format('Render {0}{1}', inputs.ids || inputs.date || 'today', inputs.force && ' (force)' || '') }}"
 
 on:
   schedule:
