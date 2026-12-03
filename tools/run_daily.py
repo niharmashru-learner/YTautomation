@@ -42,6 +42,13 @@ def main():
     if not targets:
         print('nothing scheduled'); return 0
     sheet_status, sheet_has_video = {}, {}
+    if os.environ.get('GITHUB_ACTIONS') == 'true' and not gapps.enabled():
+        print('ERROR: GitHub secrets APPS_SCRIPT_URL and APPS_SCRIPT_KEY are missing.\n'
+              'Add them in repo Settings > Secrets and variables > Actions, then run again.\n'
+              'Without them videos cannot reach Google Drive or the Sheet.')
+        if os.environ.get('GITHUB_STEP_SUMMARY'):
+            open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('## ❌ Missing secrets: APPS_SCRIPT_URL / APPS_SCRIPT_KEY\n')
+        return 1
     if gapps.enabled():
         try:
             retry_ids = gapps.call('retries')['ids']
