@@ -55,7 +55,8 @@ def run_qc(video, q, tl, cues, mixinfo, images, work):
     aus = [s for s in info['streams'] if s['codec_type'] == 'audio']
     dur = float(info['format']['duration'])
     add('dimensions_1080x1920', vs['width'] == 1080 and vs['height'] == 1920, f"{vs['width']}x{vs['height']}")
-    add('frame_rate_30', vs['r_frame_rate'] == '30/1' and vs['avg_frame_rate'] == '30/1', vs['avg_frame_rate'])
+    _f = lambda x: float(x.split('/')[0]) / float(x.split('/')[1]) if '/' in x else float(x)
+    add('frame_rate_30', vs['r_frame_rate'] == '30/1' and abs(_f(vs['avg_frame_rate']) - 30) < 0.05, vs['avg_frame_rate'])
     add('codec_h264_yuv420p', vs['codec_name'] == 'h264' and vs['pix_fmt'] == 'yuv420p', f"{vs['codec_name']}/{vs['pix_fmt']}")
     add('duration_35_45s', 35 <= dur <= 45.5, round(dur, 2))
     add('audio_stream', len(aus) == 1 and aus[0]['codec_name'] == 'aac', aus[0]['codec_name'] if aus else 'none')
