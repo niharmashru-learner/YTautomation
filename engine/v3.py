@@ -522,7 +522,12 @@ def qc_v3(video, q, T, cues, mixinfo, images, work, script):
     info = QC.ffprobe(video); vs = next(s for s in info['streams'] if s['codec_type'] == 'video')
     aus = [s for s in info['streams'] if s['codec_type'] == 'audio']; dur = float(info['format']['duration'])
     add('dimensions_1080x1920', (vs['width'], vs['height']) == (1080, 1920), f"{vs['width']}x{vs['height']}")
-    add('frame_rate_30', vs['avg_frame_rate'] == '30/1', vs['avg_frame_rate'])
+    def _fps(x):
+        a, b = (x.split('/') + ['1'])[:2]
+        return float(a) / float(b) if float(b) else 0.0
+    # ffmpeg builds differ in how they write the average rate (e.g. 17495040/583163 = 30.0002): allow tiny rounding
+    add('frame_rate_30', vs['r_frame_rate'] == '30/1' and abs(_fps(vs['avg_frame_rate']) - 30) < 0.05,
+        f"r={vs['r_frame_rate']} avg={_fps(vs['avg_frame_rate']):.4f}")
     add('duration_30_45s', 30 <= dur <= 45.5, round(dur, 2))
     add('audio_aac', len(aus) == 1 and aus[0]['codec_name'] == 'aac')
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', video, '-f', 'null', '-'], capture_output=True, text=True)
