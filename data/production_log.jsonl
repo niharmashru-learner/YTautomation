@@ -6,3 +6,7 @@
 {"id": "BC-002", "event": "completed", "duration": 32.96, "storage": "gdrive", "at": "2026-12-03T17:14:44+00:00"}
 {"id": "BC-003", "event": "completed", "duration": 39.57, "storage": "gdrive", "at": "2026-12-04T06:10:47+00:00"}
 {"id": "BC-004", "event": "completed", "duration": 34.7, "storage": "gdrive", "at": "2026-12-04T08:31:06+00:00"}
+{"id": "BC-005", "event": "completed", "duration": 33.37, "storage": "gdrive", "at": "2026-12-04T10:27:20+00:00"}
+{"id": "BC-006", "event": "completed", "duration": 38.57, "storage": "gdrive", "at": "2026-12-04T10:28:28+00:00"}
+{"id": "BC-007", "event": "blocked", "reason": "no animated stage", "at": "2026-12-04T10:28:31+00:00"}
+{"id": "BC-008", "event": "blocked", "reason": "no animated stage", "at": "2026-12-04T10:28:34+00:00"}

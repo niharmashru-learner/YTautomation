@@ -57,5 +57,41 @@
     "duration": 34.7,
     "finished": "2026-12-04T08:30:38+00:00",
     "last_error": null
+  },
+  "BC-005": {
+    "attempts": 1,
+    "status": "COMPLETED",
+    "storage": "gdrive",
+    "files": {
+      "BC-005.mp4": "1Klg7usevs1biKpJXeP9H0CRkpwaKL6mn",
+      "BC-005_cover_1080x1920.jpg": "1BsJaw0O7MYJEOIHJ7NlsGP3aCuEazAMK",
+      "BC-005_thumb_1280x720.jpg": "1jdDEMEb1e6BBqXuvunOAgzXbK9pO3EGl",
+      "BC-005.srt": "1rnfNabhouaEp8eItimltWLAgn0Y75ePi"
+    },
+    "duration": 33.37,
+    "finished": "2026-12-04T10:26:54+00:00",
+    "last_error": null
+  },
+  "BC-006": {
+    "attempts": 1,
+    "status": "COMPLETED",
+    "storage": "gdrive",
+    "files": {
+      "BC-006.mp4": "1GcVFX2mvwn5NDt6d7Q5Av62iQHcW77jE",
+      "BC-006_cover_1080x1920.jpg": "1wTz3KO6KKskoKoZ6Rccc2WyBFkzw2b-9",
+      "BC-006_thumb_1280x720.jpg": "1weJPUu3ZZDHsKyuu1TL1BObmICiIuMSK",
+      "BC-006.srt": "1u-18MOhjYAYuREcWdGvvdfcetBaakH4R"
+    },
+    "duration": 38.57,
+    "finished": "2026-12-04T10:27:56+00:00",
+    "last_error": null
+  },
+  "BC-007": {
+    "status": "BLOCKED_NEEDS_ANIMATION",
+    "note": "No custom animated stage yet for this puzzle type."
+  },
+  "BC-008": {
+    "status": "BLOCKED_NEEDS_ANIMATION",
+    "note": "No custom animated stage yet for this puzzle type."
   }
 }
