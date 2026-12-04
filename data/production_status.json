@@ -43,5 +43,19 @@
       "BC-003.srt": "1LRlzdN3V9C284xce_k9ghIBbFuvkwGtc"
     },
     "last_error": null
+  },
+  "BC-004": {
+    "attempts": 1,
+    "status": "COMPLETED",
+    "storage": "gdrive",
+    "files": {
+      "BC-004.mp4": "1SaL3QYFYzdvRQTJ_7_DmnlT1G6bRx36y",
+      "BC-004_cover_1080x1920.jpg": "1T9ZLOm9fl6DDVw3MnY5LdUaBS8Kj1BLt",
+      "BC-004_thumb_1280x720.jpg": "1VyPzTb30SdhhoAgokYm6bmlj9Gsmgy7Z",
+      "BC-004.srt": "1mWj9yQsgJTar4iIpm_5BTublnQ4n-N74"
+    },
+    "duration": 34.7,
+    "finished": "2026-12-04T08:30:38+00:00",
+    "last_error": null
   }
 }
