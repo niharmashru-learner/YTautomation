@@ -10,3 +10,5 @@
 {"id": "BC-006", "event": "completed", "duration": 38.57, "storage": "gdrive", "at": "2026-12-04T10:28:28+00:00"}
 {"id": "BC-007", "event": "blocked", "reason": "no animated stage", "at": "2026-12-04T10:28:31+00:00"}
 {"id": "BC-008", "event": "blocked", "reason": "no animated stage", "at": "2026-12-04T10:28:34+00:00"}
+{"id": "BC-007", "event": "blocked", "reason": "no animated stage", "at": "2026-12-04T13:37:13+00:00"}
+{"id": "BC-008", "event": "blocked", "reason": "no animated stage", "at": "2026-12-04T13:37:16+00:00"}
