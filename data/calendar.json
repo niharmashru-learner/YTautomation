@@ -88,11 +88,11 @@
       "publish_at": "2026-12-03T18:30:00+05:30",
       "theme": "Prime-Time Brain Test",
       "question_id": "BC-003",
-      "production_status": "PENDING",
-      "video_file": null,
-      "thumbnail_file": null,
+      "production_status": "COMPLETED",
+      "video_file": "videos/2026-12-04/BC-003/BC-003.mp4",
+      "thumbnail_file": "videos/2026-12-04/BC-003/BC-003_thumb_1280x720.jpg",
       "last_error": null,
-      "attempts": 0,
+      "attempts": 1,
       "approved_for_upload": false
     },
     {

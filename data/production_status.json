@@ -31,8 +31,17 @@
   },
   "BC-003": {
     "status": "COMPLETED",
-    "duration": 39.73,
+    "duration": 39.57,
     "stage": "PotatoStage",
-    "finished": "2026-12-02T18:47:09+00:00"
+    "finished": "2026-12-04T06:10:17+00:00",
+    "attempts": 1,
+    "storage": "gdrive",
+    "files": {
+      "BC-003.mp4": "1WfZ8ElnHIjEg6qfH19JiDZYMa0spUZpn",
+      "BC-003_cover_1080x1920.jpg": "1umLi3m8yp25YG2hov66v_YJ6vREacVch",
+      "BC-003_thumb_1280x720.jpg": "18AaznU3UhXObUobk6AOMyCmr6JSbsnrN",
+      "BC-003.srt": "1LRlzdN3V9C284xce_k9ghIBbFuvkwGtc"
+    },
+    "last_error": null
   }
 }
