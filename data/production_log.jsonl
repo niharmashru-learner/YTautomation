@@ -78,3 +78,9 @@
 {"id": "BC-015", "event": "blocked", "reason": "no animated stage", "at": "2026-12-07T10:30:01+00:00"}
 {"id": "BC-016", "event": "blocked", "reason": "no animated stage", "at": "2026-12-07T10:30:07+00:00"}
 {"id": "BC-017", "event": "blocked", "reason": "no animated stage", "at": "2026-12-07T10:30:11+00:00"}
+{"id": "BC-015", "event": "blocked", "reason": "no animated stage", "at": "2026-12-07T20:08:16+00:00"}
+{"id": "BC-016", "event": "blocked", "reason": "no animated stage", "at": "2026-12-07T20:08:19+00:00"}
+{"id": "BC-017", "event": "blocked", "reason": "no animated stage", "at": "2026-12-07T20:08:23+00:00"}
+{"id": "BC-018", "event": "blocked", "reason": "no animated stage", "at": "2026-12-07T20:11:29+00:00"}
+{"id": "BC-019", "event": "blocked", "reason": "no animated stage", "at": "2026-12-07T20:11:33+00:00"}
+{"id": "BC-020", "event": "blocked", "reason": "no animated stage", "at": "2026-12-07T20:11:36+00:00"}
