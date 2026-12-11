@@ -156,3 +156,9 @@
 {"id": "BC-027", "event": "blocked", "reason": "no animated stage", "at": "2026-12-10T23:26:23+00:00"}
 {"id": "BC-028", "event": "blocked", "reason": "no animated stage", "at": "2026-12-10T23:26:30+00:00"}
 {"id": "BC-029", "event": "blocked", "reason": "no animated stage", "at": "2026-12-10T23:26:33+00:00"}
+{"id": "BC-024", "event": "blocked", "reason": "no animated stage", "at": "2026-12-11T04:40:00+00:00"}
+{"id": "BC-025", "event": "blocked", "reason": "no animated stage", "at": "2026-12-11T04:40:02+00:00"}
+{"id": "BC-026", "event": "blocked", "reason": "no animated stage", "at": "2026-12-11T04:40:05+00:00"}
+{"id": "BC-027", "event": "blocked", "reason": "no animated stage", "at": "2026-12-11T04:40:08+00:00"}
+{"id": "BC-028", "event": "blocked", "reason": "no animated stage", "at": "2026-12-11T04:40:11+00:00"}
+{"id": "BC-029", "event": "blocked", "reason": "no animated stage", "at": "2026-12-11T04:40:15+00:00"}
