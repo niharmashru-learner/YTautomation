@@ -213,5 +213,17 @@
   "BC-038": {
     "status": "BLOCKED_NEEDS_ANIMATION",
     "note": "No custom animated stage yet for this puzzle type."
+  },
+  "BC-039": {
+    "status": "BLOCKED_NEEDS_ANIMATION",
+    "note": "No custom animated stage yet for this puzzle type."
+  },
+  "BC-040": {
+    "status": "BLOCKED_NEEDS_ANIMATION",
+    "note": "No custom animated stage yet for this puzzle type."
+  },
+  "BC-041": {
+    "status": "BLOCKED_NEEDS_ANIMATION",
+    "note": "No custom animated stage yet for this puzzle type."
   }
 }
